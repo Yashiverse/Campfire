@@ -1,0 +1,86 @@
+services:
+  user-service:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/user-services:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+  project-service:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/project-services:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+  team-service:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/team-service:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+  notification-service:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/notification-service:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+  community-service:
+    build:
+      context: ./services/community-service
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/community-service:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      PORT: 5005
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_community?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+    command: npm run dev
+
+  api-gateway:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./api-gateway:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+
+
+  chat-service:
+    build:
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./services/chat-service:/app:ro
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      PORT: 5006
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_chats?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      TEAM_SERVICE_URL: http://team-service:5003
+    command: npm run dev

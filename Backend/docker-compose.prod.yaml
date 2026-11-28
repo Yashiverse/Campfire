@@ -1,0 +1,39 @@
+services:
+  user-service:
+    environment:
+      NODE_ENV: production
+    command: npm start
+
+  project-service:
+    environment:
+      NODE_ENV: production
+    command: npm start
+
+  team-service:
+    environment:
+      NODE_ENV: production
+    command: npm start
+
+  notification-service:
+    environment:
+      NODE_ENV: production
+    command: npm start 
+
+  community-service:
+    environment:
+      NODE_ENV: production
+    command: npm start
+
+  api-gateway:
+    environment:
+      NODE_ENV: production
+    command: npm start
+
+  chat-service:
+    environment:
+      NODE_ENV: production
+      PORT: 5006
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_chats?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      TEAM_SERVICE_URL: http://team-service:5003
+    command: npm start

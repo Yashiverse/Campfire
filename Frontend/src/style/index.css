@@ -1,0 +1,262 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --cf-bg: #F7F5EF;
+  --cf-surface: #FFFFFF;
+  --cf-ink: #173B3B;
+  --cf-muted: #777C75;
+  --cf-accent: #CB774C;
+  --cf-gold: #D4B26F;
+  --cf-border: #E7E4DB;
+  --cf-soft: #F4F3EE;
+  --cf-success: #718D75;
+  --cf-danger: #C45E50;
+
+  --cf-radius-sm: 10px;
+  --cf-radius-md: 14px;
+  --cf-radius-lg: 20px;
+  --cf-radius-xl: 24px;
+
+  --cf-shadow-sm: 0 4px 15px rgba(23, 59, 59, 0.04);
+  --cf-shadow-md: 0 18px 45px rgba(23, 59, 59, 0.07);
+
+  --cf-transition: 0.25s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cf-bg);
+  color: var(--cf-ink);
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Manrope", sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(203, 119, 76, 0.2);
+  color: var(--cf-ink);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cf-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D7D4CB;
+  border-radius: 10px;
+}
+
+/* Reusable buttons */
+
+.cf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 22px;
+
+  background: var(--cf-ink);
+  color: var(--cf-bg);
+
+  border: 1px solid var(--cf-ink);
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: var(--cf-transition);
+}
+
+.cf-button:hover {
+  background: var(--cf-accent);
+  border-color: var(--cf-accent);
+  transform: translateY(-2px);
+}
+
+.cf-button-secondary {
+  background: transparent;
+  color: var(--cf-ink);
+  border: 1px solid var(--cf-border);
+}
+
+.cf-button-secondary:hover {
+  background: var(--cf-ink);
+  color: var(--cf-bg);
+  border-color: var(--cf-ink);
+}
+
+.cf-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Reusable inputs */
+
+.cf-input {
+  width: 100%;
+
+  background: var(--cf-surface);
+  color: var(--cf-ink);
+
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+
+  padding: 15px 18px;
+
+  outline: none;
+  transition: var(--cf-transition);
+}
+
+.cf-input:focus {
+  border-color: var(--cf-ink);
+  box-shadow: 0 0 0 3px rgba(23, 59, 59, 0.05);
+}
+
+.cf-input::placeholder {
+  color: #A1A39D;
+}
+
+/* Reusable cards */
+
+.cf-card {
+  background: var(--cf-surface);
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius-lg);
+
+  transition: var(--cf-transition);
+}
+
+.cf-card:hover {
+  border-color: #D6D2C8;
+  box-shadow: var(--cf-shadow-md);
+}
+
+/* Typography */
+
+.cf-eyebrow {
+  color: var(--cf-accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cf-heading {
+  color: var(--cf-ink);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.cf-muted {
+  color: var(--cf-muted);
+}
+
+/* Tags */
+
+.cf-tag {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 8px 11px;
+
+  border-radius: 8px;
+  background: var(--cf-soft);
+  border: 1px solid #ECEAE3;
+
+  color: #596B62;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Layout */
+
+.cf-container {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Animation */
+
+@keyframes cf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cf-fade-up {
+  animation: cf-fade-up 0.7s ease forwards;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .cf-heading {
+    letter-spacing: -1px;
+  }
+
+  .cf-container {
+    width: min(100% - 32px, 1200px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

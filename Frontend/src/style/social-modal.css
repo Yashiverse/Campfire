@@ -1,0 +1,265 @@
+
+/* Modal overlay */
+
+.social-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(23, 59, 59, 0.35);
+  backdrop-filter: blur(5px);
+
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* Modal card */
+
+.social-modal-card {
+  width: 100%;
+  max-width: 460px;
+
+  padding: 32px;
+
+  background: var(--cf-surface);
+
+  border: 1px solid var(--cf-border);
+  border-radius: 24px;
+
+  box-shadow: 0 30px 80px rgba(23, 59, 59, 0.18);
+
+  animation: cardScaleIn 0.3s ease;
+}
+
+/* Header */
+
+.social-modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+
+.social-provider-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 13px;
+
+  border-radius: 999px;
+
+  background: var(--cf-soft);
+  border: 1px solid var(--cf-border);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.social-provider-badge.google {
+  color: var(--cf-ink);
+}
+
+.social-provider-badge.github {
+  color: var(--cf-ink);
+}
+
+.google-icon-box {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 16px;
+
+  border-radius: 14px;
+  background: var(--cf-soft);
+  border: 1px solid var(--cf-border);
+}
+
+.social-modal-header h3 {
+  margin: 18px 0 8px;
+
+  font-size: 24px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+  color: var(--cf-ink);
+}
+
+.social-modal-sub {
+  margin: 0 0 24px;
+
+  color: var(--cf-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Error */
+
+.social-modal-error {
+  margin-bottom: 20px;
+
+  padding: 12px 14px;
+
+  border-radius: 12px;
+
+  background: #FFF1EE;
+  border: 1px solid #F0D4CC;
+
+  color: var(--cf-danger);
+  font-size: 13px;
+}
+
+/* Form */
+
+.social-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.social-modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: var(--cf-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.social-modal-form input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+
+  background: var(--cf-bg);
+  color: var(--cf-ink);
+
+  outline: none;
+  transition: var(--cf-transition);
+}
+
+.social-modal-form input:focus {
+  border-color: var(--cf-ink);
+  box-shadow: 0 0 0 3px rgba(23, 59, 59, 0.05);
+}
+
+/* Actions */
+
+.social-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.social-confirm-btn {
+  padding: 14px;
+
+  background: var(--cf-ink);
+  color: white;
+
+  border: 1px solid var(--cf-ink);
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  transition: var(--cf-transition);
+}
+
+.social-confirm-btn:hover {
+  background: var(--cf-accent);
+  border-color: var(--cf-accent);
+  transform: translateY(-1px);
+}
+
+.social-confirm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.social-cancel-btn {
+  padding: 14px;
+
+  background: transparent;
+  color: var(--cf-muted);
+
+  border: 1px solid var(--cf-border);
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: var(--cf-transition);
+}
+
+.social-cancel-btn:hover {
+  background: var(--cf-soft);
+  color: var(--cf-ink);
+}
+
+/* Footer */
+
+.social-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 24px;
+
+  color: var(--cf-muted);
+  font-size: 11px;
+}
+
+.dot-sep {
+  color: var(--cf-accent);
+}
+
+/* Animations */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .social-modal-card {
+    padding: 25px 20px;
+  }
+}

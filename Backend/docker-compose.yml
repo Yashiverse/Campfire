@@ -1,0 +1,179 @@
+services:
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: root
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--username",
+          "root",
+          "--password",
+          "root",
+          "--authenticationDatabase",
+          "admin",
+          "--eval",
+          "db.adminCommand('ping')"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build:
+      context: ./services/user-services
+      args:
+        NODE_ENV: production
+    ports:
+      - "5001:5001"
+    environment:
+      PORT: 5001
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_users?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  project-service:
+    build:
+      context: ./services/project-services
+      args:
+        NODE_ENV: production
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: 5002
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_projects?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+
+  team-service:
+    build:
+      context: ./services/team-service
+      args:
+        NODE_ENV: production
+    ports:
+      - "5003:5003"
+    environment:
+      PORT: 5003
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_teams?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      PROJECT_SERVICE_URL: http://project-service:5002
+      RABBITMQ_URL: amqp://campfire:campfire123@rabbitmq:5672
+    depends_on:
+      mongo:
+        condition: service_healthy
+      project-service:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      args:
+        NODE_ENV: production
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      USER_SERVICE_URL: http://user-service:5001
+      PROJECT_SERVICE_URL: http://project-service:5002
+      TEAM_SERVICE_URL: http://team-service:5003
+      NOTIFICATION_SERVICE_URL: http://notification-service:5004
+      COMMUNITY_SERVICE_URL: http://community-service:5005
+      CHAT_SERVICE_URL: http://chat-service:5006
+    depends_on:
+      - user-service
+      - project-service
+      - team-service
+      - notification-service
+      - community-service
+      - chat-service
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: campfire
+      RABBITMQ_DEFAULT_PASS: campfire123
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+      args:
+        NODE_ENV: production
+    ports:
+      - "5004:5004"
+    environment:
+      PORT: 5004
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_notifications?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      RABBITMQ_URL: amqp://campfire:campfire123@rabbitmq:5672
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+  
+  community-service:
+    build:
+      context: ./services/community-service
+    ports:
+      - "5005:5005"
+    environment:
+      PORT: 5005
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_community?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  chat-service:
+    build:
+      context: ./services/chat-service
+    ports:
+      - "5006:5006"
+    environment:
+      PORT: 5006
+      MONGO_URI: mongodb://root:root@mongo:27017/campfire_chats?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      TEAM_SERVICE_URL: http://team-service:5003
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  redis-data:
+  rabbitmq-data:
