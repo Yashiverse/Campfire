@@ -1,5 +1,5 @@
 
-import '../style/Project.css';
+import '../style/project.css';
 import Navbar from '../components/landing/Navbar';
 import React, { useState, useEffect } from "react";
 import api from "../api/api";
