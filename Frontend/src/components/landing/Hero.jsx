@@ -9,7 +9,8 @@ function Hero() {
       <div className="hero-container">
         <div className="hero-content">
           <h1 className="hero-headline">
-            Great Ideas Grow Better Together
+            Great Ideas Grow 
+            <span className="hero-highlight"> Better Together.</span>
           </h1>
 
           <div className="hero-actions">

@@ -1,7 +1,5 @@
-
-/* =========================================
-   CAMPFIRE LANDING PAGE — SHARED STYLES
-   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,100..1000&display=swap');
+/* CAMPFIRE LANDING PAGE — SHARED STYLES */
 
 /* =========================================
    FEATURES
@@ -9,11 +7,8 @@
 
 .features-section {
   position: relative;
-
   width: 100%;
-
   padding: 110px 6% 120px;
-
   background: var(--cf-bg);
 }
 
@@ -1487,12 +1482,12 @@
 
 .campfire-hero-section {
   position: relative;
-  min-height: 88vh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 130px 24px 80px;
+  padding: 70px 24px 80px;
+  min-height: 70vh;
   background: var(--cf-bg);
 }
 
@@ -1500,11 +1495,10 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 35px;
 }
 
 /* Hero content */
@@ -1513,12 +1507,10 @@
   flex: 1;
   width: 100%;
   max-width: 620px;
-
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-
   text-align: left;
   margin: 0;
 }
@@ -1528,18 +1520,18 @@
 .campfire-hero-section .hero-headline {
   width: 100%;
   max-width: 650px;
-
-  font-family: "Manrope", sans-serif;
-  font-weight: 800;
-
+  font-family: "Google Sans Flex", sans-serif;
+  font-weight: 700;
   font-size: clamp(3.2rem, 6vw, 6rem);
   line-height: 1.08;
   letter-spacing: -4px;
-
   text-align: left;
   margin: 0;
-
   color: var(--cf-ink);
+}
+
+.hero-highlight {
+  color: #8f5442;
 }
 
 /* Hero buttons */
@@ -1549,9 +1541,7 @@
   justify-content: flex-start;
   align-items: center;
   gap: 16px;
-
   flex-wrap: wrap;
-
   margin-top: 38px;
 }
 
@@ -1561,29 +1551,23 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-
   padding: 17px 28px;
-
   border-radius: 14px;
-
   font-family: "Manrope", sans-serif;
   font-size: 14px;
   font-weight: 800;
-
   transition: all 0.3s ease;
 }
 
 .campfire-hero-section .hero-btn-primary {
   background: var(--cf-ink);
   color: white;
-
   border: 1px solid var(--cf-ink);
 }
 
 .campfire-hero-section .hero-btn-primary:hover {
   background: var(--cf-accent);
   border-color: var(--cf-accent);
-
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(203, 119, 76, 0.15);
 }
@@ -1591,14 +1575,12 @@
 .campfire-hero-section .hero-btn-secondary {
   background: transparent;
   color: var(--cf-ink);
-
   border: 1px solid var(--cf-border);
 }
 
 .campfire-hero-section .hero-btn-secondary:hover {
   background: var(--cf-surface);
   border-color: var(--cf-ink);
-
   transform: translateY(-3px);
 }
 
@@ -1615,139 +1597,21 @@
 .campfire-hero-section .hero-visual {
   flex: 1;
   min-width: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   position: relative;
 }
 
 .campfire-hero-section .hero-fire-image {
   display: block;
-
   width: 100%;
-  max-width: 560px;
+  max-width: 800px;
   height: auto;
-
   object-fit: contain;
-
-  animation: hero-fire-sway 5s ease-in-out infinite;
-
-  transform-origin: center bottom;
 }
 
-/* Gentle fire sculpture sway */
 
-@keyframes hero-fire-sway {
-  0%, 100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-
-  25% {
-    transform: translateY(-7px) rotate(1.2deg);
-  }
-
-  50% {
-    transform: translateY(-3px) rotate(-1.2deg);
-  }
-
-  75% {
-    transform: translateY(-6px) rotate(0.8deg);
-  }
-}
-
-/* Floating stars */
-
-.hero-floating-elements {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.star-float {
-  position: absolute;
-  display: inline-flex;
-
-  animation: cf-float 4s ease-in-out infinite;
-}
-
-.star-pos-1 {
-  top: 20%;
-  left: 12%;
-}
-
-.star-pos-2 {
-  top: 26%;
-  right: 16%;
-  animation-delay: 0.5s;
-}
-
-.star-pos-3 {
-  top: 55%;
-  left: 8%;
-  animation-delay: 1s;
-}
-
-.star-pos-4 {
-  top: 68%;
-  right: 14%;
-  animation-delay: 1.4s;
-}
-
-.star-pos-5 {
-  top: 42%;
-  right: 8%;
-  animation-delay: 0.8s;
-}
-
-.star-pos-6 {
-  top: 75%;
-  left: 19%;
-  animation-delay: 1.7s;
-}
-
-.doodle-sparkle-dot {
-  position: absolute;
-
-  width: 8px;
-  height: 8px;
-
-  background: var(--cf-accent);
-  border-radius: 50%;
-
-  opacity: 0.4;
-}
-
-.dot-1 {
-  top: 20%;
-  left: 30%;
-}
-
-.dot-2 {
-  top: 70%;
-  left: 38%;
-}
-
-.dot-3 {
-  top: 34%;
-  right: 28%;
-}
-
-.dot-4 {
-  bottom: 18%;
-  right: 36%;
-}
-
-@keyframes cf-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-}
 
 /* Hero responsive */
 
