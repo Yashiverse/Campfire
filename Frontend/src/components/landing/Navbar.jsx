@@ -2,23 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-
-const demoNotifications = [
-  {
-    id: 1,
-    title: "Welcome to Campfire!",
-    message: "Find people who share your ideas and start building.",
-    time: "Just now",
-    read: false,
-  },
-  {
-    id: 2,
-    title: "Explore the community",
-    message: "Discover projects and connect with creators.",
-    time: "Earlier",
-    read: false,
-  },
-];
+import api from "../../api/api";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -27,12 +11,13 @@ export default function Navbar() {
   const { user, logout, isAuthenticated } = useAuth();
 
   const [showNotifications, setShowNotifications] = useState(false);
-  const [notifications, setNotifications] = useState(demoNotifications);
+  const [notifications, setNotifications] = useState([]);
+  const [notificationsLoading, setNotificationsLoading] = useState(false);
 
   const notificationRef = useRef(null);
 
   const unreadCount = notifications.filter(
-    (notification) => !notification.read
+    (notification) => !notification.isRead
   ).length;
 
   const displayName = user?.name || "My Profile";
@@ -47,7 +32,41 @@ export default function Navbar() {
         .toUpperCase()
     : "YS";
 
-  // Close notification popup when clicking outside
+  // Fetch real notifications
+  const fetchNotifications = async () => {
+    try {
+      setNotificationsLoading(true);
+
+      const response = await api.get("/notifications");
+
+      setNotifications(response.data.notifications || []);
+    } catch (error) {
+      console.error("Failed to fetch notifications:", error);
+    } finally {
+      setNotificationsLoading(false);
+    }
+  };
+
+
+  // Fetch notifications when authenticated
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setNotifications([]);
+      return;
+    }
+
+    fetchNotifications();
+
+    // Refresh notifications periodically
+    const interval = setInterval(() => {
+      fetchNotifications();
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
+
+
+  // Close popup when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -70,29 +89,79 @@ export default function Navbar() {
     setShowNotifications(false);
   }, [location.pathname]);
 
-  const markAsRead = (id) => {
-    setNotifications((prev) =>
-      prev.map((notification) =>
-        notification.id === id
-          ? { ...notification, read: true }
-          : notification
-      )
+  // Mark one notification as read
+  const markAsRead = async (id) => {
+    const notification = notifications.find(
+      (item) => item._id === id
     );
+
+    if (!notification || notification.isRead) return;
+
+    try {
+      await api.patch(`/notifications/${id}/read`);
+
+      setNotifications((prev) =>
+        prev.map((item) =>
+          item._id === id
+            ? { ...item, isRead: true }
+            : item
+        )
+      );
+    } catch (error) {
+      console.error("Failed to mark notification as read:", error);
+    }
   };
 
-  const markAllAsRead = () => {
-    setNotifications((prev) =>
-      prev.map((notification) => ({
-        ...notification,
-        read: true,
-      }))
+  // Mark all notifications as read
+  const markAllAsRead = async () => {
+    const unreadNotifications = notifications.filter(
+      (notification) => !notification.isRead
     );
+
+    try {
+      await Promise.all(
+        unreadNotifications.map((notification) =>
+          api.patch(`/notifications/${notification._id}/read`)
+        )
+      );
+
+      setNotifications((prev) =>
+        prev.map((notification) => ({
+          ...notification,
+          isRead: true,
+        }))
+      );
+    } catch (error) {
+      console.error("Failed to mark all notifications as read:", error);
+
+      // Refresh to reflect actual backend state
+      fetchNotifications();
+    }
+  };
+
+  // Format notification time
+  const formatNotificationTime = (date) => {
+    if (!date) return "";
+
+    const notificationDate = new Date(date);
+    const now = new Date();
+
+    const diff = now - notificationDate;
+
+    if (diff < 60000) return "Just now";
+    if (diff < 3600000)
+      return `${Math.floor(diff / 60000)} min ago`;
+    if (diff < 86400000)
+      return `${Math.floor(diff / 3600000)} hr ago`;
+
+    return notificationDate.toLocaleDateString();
   };
 
   const isActive = (path) => location.pathname === path;
 
   const handleLogout = () => {
     logout();
+    setNotifications([]);
     navigate("/");
   };
 
@@ -144,9 +213,14 @@ export default function Navbar() {
                 className={`campfire-nav-link campfire-notification-button ${
                   showNotifications ? "notification-open" : ""
                 }`}
-                onClick={() =>
-                  setShowNotifications((prev) => !prev)
-                }
+                onClick={() => {
+                  const willOpen = !showNotifications;
+                  setShowNotifications(willOpen);
+
+                  if (willOpen) {
+                    fetchNotifications();
+                  }
+                }}
                 aria-expanded={showNotifications}
               >
                 Notifications
@@ -185,7 +259,12 @@ export default function Navbar() {
 
                   {/* NOTIFICATION LIST */}
                   <div className="notification-popup-list">
-                    {notifications.length === 0 ? (
+
+                    {notificationsLoading ? (
+                      <div className="notification-empty">
+                        <p>Loading notifications...</p>
+                      </div>
+                    ) : notifications.length === 0 ? (
                       <div className="notification-empty">
                         <span className="notification-empty-icon">
                           ✦
@@ -196,16 +275,16 @@ export default function Navbar() {
                     ) : (
                       notifications.map((notification) => (
                         <button
-                          key={notification.id}
+                          key={notification._id}
                           className={`notification-item ${
-                            notification.read ? "read" : "unread"
+                            notification.isRead ? "read" : "unread"
                           }`}
                           onClick={() =>
-                            markAsRead(notification.id)
+                            markAsRead(notification._id)
                           }
                         >
                           <span className="notification-dot">
-                            {!notification.read && <span />}
+                            {!notification.isRead && <span />}
                           </span>
 
                           <div className="notification-item-content">
@@ -214,7 +293,9 @@ export default function Navbar() {
                             <p>{notification.message}</p>
 
                             <span className="notification-time">
-                              {notification.time}
+                              {formatNotificationTime(
+                                notification.createdAt
+                              )}
                             </span>
                           </div>
                         </button>
