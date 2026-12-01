@@ -47,6 +47,14 @@ function Hero() {
             </button>
           </div>
         </div>
+
+        <div className="hero-visual">
+          <img
+            src="/campfire-hero.png"
+            alt="A sculptural campfire"
+            className="hero-fire-image"
+          />
+        </div>
       </div>
     </section>
   );
