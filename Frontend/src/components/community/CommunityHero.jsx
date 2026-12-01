@@ -2,9 +2,6 @@ export default function CommunityHero() {
   return (
     <section className="community-hero">
       <div className="community-hero-content">
-        <span className="community-eyebrow">
-          CAMPFIRE COMMUNITY
-        </span>
 
         <h1>
           Find your people.

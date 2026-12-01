@@ -1521,7 +1521,7 @@
   width: 100%;
   max-width: 650px;
   font-family: "Google Sans Flex", sans-serif;
-  font-weight: 700;
+  font-weight: 630;
   font-size: clamp(3.2rem, 6vw, 6rem);
   line-height: 1.08;
   letter-spacing: -4px;
@@ -1531,7 +1531,7 @@
 }
 
 .hero-highlight {
-  color: #8f5442;
+  color: #CB774C;
 }
 
 /* Hero buttons */
